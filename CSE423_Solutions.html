@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CSE423: Computer Graphics - Final Examination Master Solutions</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        renderActions: {
+          addMenu: []
+        }
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    @page {
+      size: letter;
+      margin: 20mm 15mm 20mm 15mm;
+    }
+    
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #2D3748;
+      background-color: #FFFFFF;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header-container {
+      text-align: center;
+      border-bottom: 2px solid #2B6CB0;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+    
+    .uni-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #2B6CB0;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin: 0 0 4px 0;
+    }
+
+    .dept-title {
+      font-size: 12px;
+      color: #4A5568;
+      margin: 0 0 10px 0;
+    }
+
+    .doc-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #1A365D;
+      margin: 0 0 6px 0;
+      line-height: 1.2;
+    }
+
+    .doc-subtitle {
+      font-size: 13px;
+      font-weight: 500;
+      color: #4A5568;
+      margin: 0 0 14px 0;
+    }
+
+    .meta-card {
+      background: #EBF8FF;
+      border: 1px solid #BEE3F8;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: #2B6CB0;
+      display: flex;
+      justify-content: space-around;
+      text-align: left;
+      margin-bottom: 24px;
+    }
+
+    .paper-banner {
+      background: linear-gradient(135deg, #1A365D 0%, #2B6CB0 100%);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-top: 30px;
+      margin-bottom: 16px;
+      page-break-before: always;
+    }
+
+    .paper-banner:first-of-type {
+      page-break-before: avoid;
+      margin-top: 10px;
+    }
+
+    .q-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1A365D;
+      border-left: 4px solid #3182CE;
+      padding-left: 10px;
+      margin: 18px 0 10px 0;
+    }
+
+    .sub-q-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #9B2C2C;
+      margin: 14px 0 6px 0;
+    }
+
+    .problem-stmt {
+      background-color: #F7FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: #4A5568;
+    }
+
+    .math-block {
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E0;
+      border-left: 4px solid #4A5568;
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+
+    .ans-box {
+      background-color: #F0FFF4;
+      border: 1.5px solid #38A169;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 12px 0 18px 0;
+      color: #22543D;
+      font-size: 13.5px;
+    }
+
+    .ans-box-title {
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      color: #2F855A;
+      margin-bottom: 4px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 12.5px;
+    }
+
+    table.data-table th, table.data-table td {
+      border: 1px solid #CBD5E0;
+      padding: 6px 10px;
+      text-align: center;
+    }
+
+    table.data-table th {
+      background-color: #EDF2F7;
+      color: #1A365D;
+      font-weight: 700;
+    }
+
+    table.data-table tr:nth-child(even) {
+      background-color: #F7FAFC;
+    }
+
+    ul, ol {
+      margin: 6px 0 10px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 4px;
+      background-color: #E2E8F0;
+      color: #4A5568;
+      margin-left: 6px;
+    }
+
+    .method-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 12px;
+      background-color: #EBF8FF;
+      color: #2B6CB0;
+      border: 1px solid #BEE3F8;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-container">
+    <div class="uni-title">BRAC University &bull; Department of Computer Science & Engineering</div>
+    <div class="dept-title">CSE 423: Computer Graphics &bull; Final Examination Solutions</div>
+    <h1 class="doc-title">Final Examination Comprehensive Solutions</h1>
+    <div class="doc-subtitle">Detailed Step-by-Step Solutions with Full Mathematical Derivations & Official Course Slides Conventions</div>
+    
+    <div class="meta-card">
+      <div><b>Included Question Sets:</b><br/>&bull; Spring 2026 Semester Final (Set A)<br/>&bull; Fall 2025 Semester Final (Set A)</div>
+      <div><br/>&bull; Summer 2025 Semester Final (Set A)<br/>&bull; Spring 2025 Topic-Wise Exercise Sheet</div>
+      <div><b>Key Methods & Standards:</b><br/>&bull; Lambda ($\lambda$) Parametric Ray for Perspective & Oblique<br/>&bull; Full $4 \times 4$ Homogeneous Transformation Matrices</div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- PAPER 1: SPRING 2026 SEMESTER FINAL (SET A) -->
+  <!-- ========================================================================= -->
+  <div class="paper-banner">PAPER 1: SPRING 2026 SEMESTER FINAL (SET A)</div>
+
+  <!-- Q1 -->
+  <div class="q-title">Question 1 [CO3] &mdash; Color Spaces (RGB, CMY, HSV)</div>
+  
+  <div class="sub-q-title">(a) Intermediate Hue Value Formula & Derivation <span class="badge">4 Marks</span></div>
+  <div class="problem-stmt">
+    <b>Problem:</b> While converting from RGB to HSV, an intermediate hue value, $h$, is calculated. Consider an RGB color for which the Cyan and Magenta components (in its equivalent CMY representation) are the largest and equal. Write down the formula used to compute $h$ and briefly explain how it is derived in no more than three sentences.
+  </div>
+  <p><b>Detailed Derivation & Explanation:</b></p>
+  <ol>
+    <li>In the subtractive CMY model, Cyan and Magenta are defined as $C = 1 - R$ and $M = 1 - G$.</li>
+    <li>When $C$ and $M$ are the largest and equal ($C = M > Y$), in RGB space we have $1 - R = 1 - G > 1 - B \implies R = G < B$. Hence, <b>Blue is the maximal channel</b> ($c_{max} = B$) and $c_{min} = R = G$.</li>
+    <li>On the HSV color hexacone (Slide 19&ndash;20), when Blue is maximal, the color lies in the blue sector centered at base angle $240^\circ$ (sector index 4). The formula for the intermediate hue value $h$ is:</li>
+  </ol>
+  <div class="math-block">
+    $$h = 4 + \frac{R - G}{\text{diff}}, \quad \text{where } \text{diff} = c_{max} - c_{min} = B - R$$
+    $$H = h \times 60^\circ$$
+    $$\text{Since } R = G, \text{ the offset vanishes: } h = 4 + 0 = 4 \implies H = 4 \times 60^\circ = 240^\circ \text{ (Pure Blue)}.$$
+  </div>
+
+  <div class="sub-q-title">(b) 12-Bit Cinema Camera RGB to HSV & Scene Lighting Analysis <span class="badge">5 + 1 Marks</span></div>
+  <div class="problem-stmt">
+    <b>Problem:</b> A professional cinema camera records video using a 12-bit-per-channel RGB color system. During a sunset scene, a pixel is captured with raw 12-bit RGB values of $(200, 3800, 3800)$. Convert this pixel into the HSV color space. Based on the computed HSV values and the scene lighting, determine how a glossy red sports car would appear in the scene.
+  </div>
+  <p><b>Step 1: Normalization to $[0, 1]$</b></p>
+  <p>For a 12-bit system, the maximum integer intensity is $2^{12} - 1 = 4095$:</p>
+  <div class="math-block">
+    $$R = \frac{200}{4095} \approx 0.04884, \quad G = \frac{3800}{4095} \approx 0.92796, \quad B = \frac{3800}{4095} \approx 0.92796$$
+    $$c_{max} = \max(0.04884, 0.92796, 0.92796) = 0.92796 \quad (\text{Green & Blue})$$
+    $$c_{min} = \min(0.04884, 0.92796, 0.92796) = 0.04884 \quad (\text{Red})$$
+    $$\text{diff} = c_{max} - c_{min} = 0.92796 - 0.04884 = 0.87912$$
+  </div>
+  <p><b>Step 2: HSV Computation</b></p>
+  <ul>
+    <li><b>Value ($V$):</b> $V = c_{max} = 0.92796 \approx \mathbf{0.9280 \text{ (or } 92.80\%)}$</li>
+    <li><b>Saturation ($S$):</b> $S = \frac{\text{diff}}{c_{max}} = \frac{0.87912}{0.92796} \approx \mathbf{0.9474 \text{ (or } 94.74\%)}$</li>
+    <li><b>Hue ($H$):</b> Since $c_{max} = G$ (or $B$):
+      $$h = 2 + \frac{B - R}{\text{diff}} = 2 + \frac{0.92796 - 0.04884}{0.87912} = 2 + 1.0 = 3.0 \implies H = 3.0 \times 60^\circ = \mathbf{180^\circ \text{ (Cyan)}}$$
+    </li>
+  </ul>
+  <p><b>Step 3: Appearance Analysis of Glossy Red Sports Car</b></p>
+  <ul>
+    <li>The computed HSV hue is $180^\circ$ (pure **Cyan**, consisting purely of green and blue light with zero red light).</li>
+    <li>A red car's surface pigment reflects red light diffuse-wise and absorbs cyan (green + blue). Because the incident illumination has no red photons, the car's body cannot reflect diffuse light and will appear <b>dark / black</b>.</li>
+    <li>However, because the car has a <b>glossy finish</b>, it exhibits specular reflection which directly mirrors the light source color without pigment absorption. Thus, the car will appear <b>dark/black with sharp cyan specular highlights</b>.</li>
+  </ul>
+  <div class="ans-box">
+    <div class="ans-box-title">Final Answer</div>
+    <b>HSV Color Space:</b> $H = 180^\circ$, $S = 94.74\%$, $V = 92.80\%$<br/>
+    <b>Visual Appearance:</b> Dark / Black body with bright Cyan specular highlights.
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-title">Question 2 [CO1] &mdash; Lighting & Reflection Models</div>
+  
+  <div class="sub-q-title">(a) Influence of Angle of Incidence on Illumination <span class="badge">4 Marks</span></div>
+  <div class="problem-stmt">
+    <b>Problem:</b> &ldquo;The angle of incidence significantly affects the intensity of illumination on a surface.&rdquo; Briefly justify this statement based on lighting principles used in computer graphics.
+  </div>
+  <p><b>Justification:</b></p>
+  <ul>
+    <li>According to <b>Lambert's Cosine Law</b> (Slide 16&ndash;18), the diffuse reflected intensity $I_d$ is proportional to the cosine of the angle of incidence $\theta$ between the incoming light vector $\hat{L}$ and surface normal $\hat{N}$:
+      $$I_d = I_p k_d \cos\theta = I_p k_d (\hat{L} \cdot \hat{N})$$
+    </li>
+    <li>When $\theta = 0^\circ$ (perpendicular/normal incidence), $\cos(0^\circ) = 1$, concentrating the maximum photon energy per unit surface area.</li>
+    <li>As $\theta$ increases toward $90^\circ$ (grazing incidence), the same light flux is distributed across a significantly larger surface area ($\text{Area} \propto \frac{1}{\cos\theta}$), decreasing radiant illumination. When $\theta \ge 90^\circ$, the surface faces away from the source, receiving zero direct illumination.</li>
+  </ul>
+
+  <div class="sub-q-title">(b) Total Reflected Illumination with Blinn-Phong & Light Attenuation <span class="badge">6 Marks</span></div>
+  <div class="problem-stmt">
+    <b>Problem:</b> Surface point $P(-2, 3, 2)$ on a plane with normal $\vec{N} = \langle 2, 3, 4 \rangle$. Ambient light $I_a = 11$, coefficients $k_a = 0.3, k_d = 0.4, k_s = 0.7$, shininess $n = 10$. View direction produces maximum specular highlight. Light A: at $(1, 4, 5)$, $I_A = 7$, illuminates circular area of $115$. Light B: at $(2, 5, 5)$, diameter $= 10$, $I_B = 8$. Compute total reflected intensity $I$.
+  </div>
+  <p><b>1. Surface Normal & Viewing Setup:</b></p>
+  <div class="math-block">
+    $$\vec{N} = \langle 2, 3, 4 \rangle \implies \|\vec{N}\| = \sqrt{2^2 + 3^2 + 4^2} = \sqrt{29} \approx 5.3852 \implies \hat{N} = \frac{\langle 2, 3, 4 \rangle}{\sqrt{29}}$$
+    $$\text{Ambient Illumination: } I_{\text{ambient}} = I_a k_a = 11 \times 0.3 = 3.3$$
+    $$\text{Maximum Specular Highlight } \implies \hat{H} = \hat{N} \implies (\hat{N} \cdot \hat{H}) = 1.0 \implies (\hat{N} \cdot \hat{H})^{10} = 1.0$$
+  </div>
+  <p><b>2. Light Source A Evaluation:</b></p>
+  <div class="math-block">
+    $$\text{Circular Area } = \pi r_A^2 = 115 \implies r_A^2 = \frac{115}{\pi} \approx 36.6056$$
+    $$\text{Distance from } P(-2, 3, 2) \text{ to } A(1, 4, 5):$$
+    $$d_A^2 = (1 - (-2))^2 + (4 - 3)^2 + (5 - 2)^2 = 3^2 + 1^2 + 3^2 = 9 + 1 + 9 = 19$$
+    $$f_{\text{att}, A} = \max\left(1 - \frac{d_A^2}{r_A^2}, 0\right) = 1 - \frac{19}{36.6056} = 1 - 0.51905 = 0.48095$$
+    $$\vec{L}_A = A - P = (1 - (-2), 4 - 3, 5 - 2) = \langle 3, 1, 3 \rangle \implies \|\vec{L}_A\| = \sqrt{3^2 + 1^2 + 3^2} = \sqrt{19} \approx 4.3589$$
+    $$\hat{L}_A \cdot \hat{N} = \frac{3(2) + 1(3) + 3(4)}{\sqrt{19}\sqrt{29}} = \frac{6 + 3 + 12}{\sqrt{551}} = \frac{21}{23.4734} \approx 0.89463$$
+    $$I_A = I_{pA} \cdot f_{\text{att}, A} \left[ k_d (\hat{L}_A \cdot \hat{N}) + k_s (\hat{N} \cdot \hat{H})^{10} \right]$$
+    $$I_A = 7 \times 0.48095 \left[ 0.4(0.89463) + 0.7(1.0) \right] = 3.36665 [0.35785 + 0.70] = 3.36665 \times 1.05785 = \mathbf{3.5614}$$
+  </div>
+  <p><b>3. Light Source B Evaluation:</b></p>
+  <div class="math-block">
+    $$\text{Diameter } = 10 \implies r_B = 5 \implies r_B^2 = 25$$
+    $$\text{Distance from } P(-2, 3, 2) \text{ to } B(2, 5, 5):$$
+    $$d_B^2 = (2 - (-2))^2 + (5 - 3)^2 + (5 - 2)^2 = 4^2 + 2^2 + 3^2 = 16 + 4 + 9 = 29$$
+    $$\text{Since } d_B^2 = 29 > r_B^2 = 25 \implies f_{\text{att}, B} = 0 \implies I_B = \mathbf{0} \quad (\text{Point } P \text{ is outside range of Light B})$$
+  </div>
+  <p><b>4. Total Reflected Intensity:</b></p>
+  <div class="math-block">
+    $$I = I_{\text{ambient}} + I_A + I_B = 3.3 + 3.5614 + 0 = \mathbf{6.8614 \approx 6.86}$$
+  </div>
+  <div class="ans-box">
+    <div class="ans-box-title">Final Answer</div>
+    <b>Total Reflected Illumination Intensity:</b> $I = 6.86 \text{ units}$
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-title">Question 3 [CO2] &mdash; Perspective Projection (Lambda Method & Matrix Derivation)</div>
+  
+  <div class="sub-q-title">(a) Derivation of 4&times;4 Perspective Matrix for YZ Projection Plane <span class="badge">5 Marks</span></div>
+  <div class="problem-stmt">
+    <b>Problem:</b> Derive the $4 \times 4$ homogeneous perspective projection matrix for a projection plane placed at $x = x_p$ (parallel to $YZ$) with COP at $(cop_x, cop_y, cop_z)$.
+  </div>
+  <div class="method-tag">Parametric Ray (&lambda;) Derivation</div>
+  <p><b>Step-by-Step Derivation:</b></p>
+  <ol>
+    <li>Let Center of Projection be $\text{COP} = (cop_x, cop_y, cop_z)$. The projection plane is $x = x_p$.</li>
+    <li>The piercing point of the viewing axis on the PP is $(x_p, 0, 0)$. Define the vector $\vec{q} = (q_x, q_y, q_z)$ from piercing point to COP:
+      $$\vec{q} = \text{COP} - (x_p, 0, 0) = (cop_x - x_p, cop_y, cop_z) \implies cop_x = x_p + q_x, \quad cop_y = q_y, \quad cop_z = q_z$$
+    </li>
+    <li>The parametric projection ray from $\text{COP}$ to target point $P(x, y, z)$ with parameter $\lambda \in [0, 1]$ is:
+      $$P(\lambda) = \text{COP} + \lambda(P - \text{COP})$$
+      $$\begin{aligned}
+      x(\lambda) &= cop_x + \lambda(x - cop_x) = (x_p + q_x) + \lambda(x - x_p - q_x) \\
+      y(\lambda) &= cop_y + \lambda(y - cop_y) = q_y + \lambda(y - q_y) \\
+      z(\lambda) &= cop_z + \lambda(z - cop_z) = q_z + \lambda(z - q_z)
+      \end{aligned}$$
+    </li>
+    <li>At the projection plane $x(\lambda_p) = x_p$:
+      $$x_p = (x_p + q_x) + \lambda_p(x - x_p - q_x) \implies -q_x = \lambda_p(x - x_p - q_x) \implies \lambda_p = \frac{-q_x}{x - x_p - q_x}$$
+      $$\lambda_p = \frac{1}{-\frac{1}{q_x}x + \left(1 + \frac{x_p}{q_x}\right)}$$
+    </li>
+    <li>Substitute $\lambda_p$ into the $y'$ and $z'$ equations, defining common denominator $w = -\frac{1}{q_x}x + \left(1 + \frac{x_p}{q_x}\right)$:
+      $$y' \cdot w = y + \left(-\frac{q_y}{q_x}\right)x + x_p\frac{q_y}{q_x}$$
+      $$z' \cdot w = z + \left(-\frac{q_z}{q_x}\right)x + x_p\frac{q_z}{q_x}$$
+      $$x' \cdot w = x_p \cdot w = -\frac{x_p}{q_x}x + x_p\left(1 + \frac{x_p}{q_x}\right)$$
+    </li>
+  </ol>
+  <p><b>Resulting $4 \times 4$ Homogeneous Perspective Matrix:</b></p>
+  <div class="math-block">
+    $$\begin{bmatrix} x' \cdot w \\ y' \cdot w \\ z' \cdot w \\ w \end{bmatrix} =
+    \begin{bmatrix}
+    -\frac{x_p}{q_x} & 0 & 0 & x_p\left(1 + \frac{x_p}{q_x}\right) \\
+    -\frac{q_y}{q_x} & 1 & 0 & x_p \frac{q_y}{q_x} \\
+    -\frac{q_z}{q_x} & 0 & 1 & x_p \frac{q_z}{q_x} \\
+    -\frac{1}{q_x} & 0 & 0 & 1 + \frac{x_p}{q_x}
+    \end{bmatrix}
+    \begin{bmatrix} x \\ y \\ z \\ 1 \end{bmatrix}$$
+  </div>
+
+  <div class="sub-q-title">(b) Perspective Projection Numerical Calculation <span class="badge">5 Marks</span></div>
+  <div class="problem-stmt">
+    <b>Problem:</b> $\text{COP} = (18, 42, 15)$, point $P(520, 30, 70)$, PP is $YZ$ plane placed $300$ units from COP towards $P$. Calculate projected point $P'$.
+  </div>
+  <p><b>Given Parameters:</b></p>
+  <ul>
+    <li>$\text{COP} = (18, 42, 15)$, target point $P(520, 30, 70)$. Since $P_x = 520 > 18$, the PP is at $x_p = 18 + 300 = 318$.</li>
+    <li>$\vec{q} = \text{COP} - (x_p, 0, 0) = (18 - 318, 42 - 0, 15 - 0) = (-300, 42, 15) \implies q_x = -300, q_y = 42, q_z = 15, x_p = 318$.</li>
+  </ul>
+  <p><b>Method 1: Direct Lambda ($\lambda$) Ray Intersection:</b></p>
+  <div class="math-block">
+    $$\vec{P}(\lambda) = \text{COP} + \lambda(P - \text{COP}) = (18 + 502\lambda, 42 - 12\lambda, 15 + 55\lambda)$$
+    $$\text{Set } x(\lambda_p) = 318 \implies 18 + 502\lambda_p = 318 \implies 502\lambda_p = 300 \implies \lambda_p = \frac{300}{502} \approx \mathbf{0.59761}$$
+    $$x' = 318$$
+    $$y' = 42 - 12(0.59761) = 42 - 7.1713 = \mathbf{34.83}$$
+    $$z' = 15 + 55(0.59761) = 15 + 32.8685 = \mathbf{47.87}$$
+  </div>
+  <p><b>Method 2: $4 \times 4$ Matrix Multiplication:</b></p>
+  <div class="math-block">
+    $$-\frac{x_p}{q_x} = -\frac{318}{-300} = 1.06, \quad 1 + \frac{x_p}{q_x} = 1 - 1.06 = -0.06, \quad x_p\left(1 + \frac{x_p}{q_x}\right) = -19.08$$
+    $$-\frac{q_y}{q_x} = -\frac{42}{-300} = 0.14, \quad x_p\frac{q_y}{q_x} = 318(-0.14) = -44.52$$
+    $$-\frac{q_z}{q_x} = -\frac{15}{-300} = 0.05, \quad x_p\frac{q_z}{q_x} = 318(-0.05) = -15.90$$
+    $$-\frac{1}{q_x} = \frac{1}{300} \approx 0.003333$$
+    $$\begin{bmatrix} x' \cdot w \\ y' \cdot w \\ z' \cdot w \\ w \end{bmatrix} =
+    \begin{bmatrix}
+    1.06 & 0 & 0 & -19.08 \\
+    0.14 & 1 & 0 & -44.52 \\
+    0.05 & 0 & 1 & -15.90 \\
+    0.003333 & 0 & 0 & -0.06
+    \end{bmatrix}
+    \begin{bmatrix} 520 \\ 30 \\ 70 \\ 1 \end{bmatrix} =
+    \begin{bmatrix} 532.12 \\ 58.28 \\ 80.10 \\ 1.6733 \end{bmatrix}$$
+    $$P' = \left(\frac{532.12}{1.6733}, \frac{58.28}{1.6733}, \frac{80.10}{1.6733}\right) = \mathbf{(318.00, 34.83, 47.87)}$$
+  </div>
+  <div class="ans-box">
+    <div class="ans-box-title">Final Answer</div>
+    <b>Projected Point Coordinates:</b> $P' = (318, 34.83, 47.87)$
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-title">Question 4 [CO3] &mdash; Curves & Continuity</div>
+  
+  <div class="sub-q-title">(a) C(1) and G(1) Continuity & Curvature Analysis <span class="badge">6 Marks</span></div>
+  <div class="problem-stmt">
+    <b>Problem:</b> Two curves joined at $P(1,1)$: Segment 1: $Q_1(t) = (t, t^2), 0 \le t \le 1$; Segment 2: $Q_2(s) = (1+s, 1+ks^2), 0 \le s \le 1$. Find $k$ for $C(1)$ and $G(1)$ continuity. Check if curvature is equal at the joint.
+  </div>
+  <p><b>1. Continuity Check:</b></p>
+  <ul>
+    <li><b>Position ($C^0 / G^0$):</b> $Q_1(1) = (1, 1)$, $Q_2(0) = (1, 1) \implies C^0$ satisfied.</li>
+    <li><b>First Derivatives (Velocity Vectors):</b>
+      $$Q_1'(t) = (1, 2t) \implies Q_1'(1) = (1, 2)$$
+      $$Q_2'(s) = (1, 2ks) \implies Q_2'(0) = (1, 0)$$
+    </li>
+    <li><b>$C(1)$ Condition:</b> Requires $Q_1'(1) = Q_2'(0) \implies (1, 2) = (1, 0)$ (Impossible).</li>
+    <li><b>$G(1)$ Condition:</b> Requires tangent vectors to be collinear in the same direction: $(1, 0) = c(1, 2) \implies c = 1$ and $0 = 2c \implies c = 0$ (Contradiction).</li>
+    <li><b>Conclusion:</b> <b>There is no value of $k$ for which the composite curve is $C(1)$ or $G(1)$ continuous.</b></li>
+  </ul>
+  <p><b>2. Curvature Comparison:</b></p>
+  <div class="math-block">
+    $$\text{Curvature Formula: } \kappa = \frac{|x'y'' - y'x''|}{(x'^2 + y'^2)^{3/2}}$$
+    $$\text{For Segment 1 at } t=1: Q_1'(1) = (1, 2), Q_1''(1) = (0, 2) \implies \kappa_1 = \frac{|1(2) - 2(0)|}{(1^2 + 2^2)^{3/2}} = \frac{2}{5\sqrt{5}} \approx 0.17889$$
+    $$\text{For Segment 2 at } s=0: Q_2'(0) = (1, 0), Q_2''(0) = (0, 2k) \implies \kappa_2 = \frac{|1(2k) - 0(0)|}{(1^2 + 0^2)^{3/2}} = 2k$$
+    $$\text{Setting magnitudes equal: } 2k = \frac{2}{5\sqrt{5}} \implies k = \frac{1}{5\sqrt{5}} \approx 0.08944$$
+    $$\text{While the numerical magnitude of scalar curvature matches at } k \approx 0.08944, \text{ the geometric curvature vectors and normal directions remain discontinuous.}$$
+  </div>
+
+  <div class="sub-q-title">(b) Smoothness After Parallel Projection onto L(u) = (u, u) <span class="badge">4 Marks</span></div>
+  <p><b>Answer:</b> <b>No, the joint will not appear smooth after projection onto $L(u)$.</b></p>
+  <p><b>Justification:</b> Parallel projection is a linear affine transformation. Linear transformations preserve tangency and differential smoothness, but cannot create $C^1/G^1$ continuity from a non-smooth corner joint. Because the original curve has a sharp slope kink at $(1, 1)$ ($Q_1'(1) = (1,2)$ vs $Q_2'(0) = (1,0)$), the projected 1D curve on $L(u)$ preserves this velocity discontinuity.</p>
+
+  <div class="ans-box">
+    <div class="ans-box-title">Final Answer</div>
+    <b>Continuity:</b> No value of $k$ exists for $C(1)$ or $G(1)$ continuity.<br/>
+    <b>Projection Smoothness:</b> The joint remains non-smooth after parallel projection.
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- PAPER 2: FALL 2025 SEMESTER FINAL (SET A) -->
+  <!-- ========================================================================= -->
+  <div class="paper-banner">PAPER 2: FALL 2025 SEMESTER FINAL (SET A)</div>
+
+  <!-- Q1 -->
+  <div class="q-title">Question 1 [CO3] &mdash; Color Models (RGB, CMYK, HDR10)</div>
+  
+  <div class="sub-q-title">(a) RGB in Printing & CMYK Alternative <span class="badge">2 + 2 Marks</span></div>
+  <p><b>1. Why RGB Cannot Be Used for Physical Printing:</b> RGB is an <i>additive</i> color system where light is emitted to produce color (white = $R+G+B$). Physical printing is a <i>subtractive</i> process where ink pigments deposited on paper absorb specific light wavelengths and reflect the remaining spectra.</p>
+  <p><b>2. Alternative Model & Justification:</b> The <b>CMYK (Cyan, Magenta, Yellow, Key/Black)</b> model is used. Inks act as subtractive filters (Cyan absorbs Red, Magenta absorbs Green, Yellow absorbs Blue). Combining pure C, M, and Y in practice yields a muddy dark brown; adding pure Black (K) produces crisp true black, reduces ink drying time, and lowers printing costs.</p>
+
+  <div class="sub-q-title">(b) 10-Bit Color Combinations & HDR10 Pixel (921, 153, 512) to HSV <span class="badge">2 + 4 Marks</span></div>
+  <p><b>1. Unique RGB Combinations:</b> In a 10-bit system, each channel has $2^{10} = 1024$ levels. Total unique colors $= 1024^3 = 2^{30} = \mathbf{1,073,741,824}$ (approx 1.074 Billion).</p>
+  <p><b>2. Conversion of (921, 153, 512) to HSV:</b></p>
+  <div class="math-block">
+    $$R = \frac{921}{1023} \approx 0.90029, \quad G = \frac{153}{1023} \approx 0.14956, \quad B = \frac{512}{1023} \approx 0.50049$$
+    $$c_{max} = 0.90029 \text{ (Red)}, \quad c_{min} = 0.14956 \text{ (Green)}, \quad \text{diff} = 0.90029 - 0.14956 = 0.75073$$
+    $$\bullet \text{Value (V)} = c_{max} = 0.9003 \approx \mathbf{90.03\%}$$
+    $$\bullet \text{Saturation (S)} = \frac{\text{diff}}{c_{max}} = \frac{0.75073}{0.90029} \approx \mathbf{0.8339 \text{ (or } 83.39\%)}$$
+    $$\bullet \text{Hue (H)}: \text{Since } c_{max} = R:$$
+    $$h = \frac{G - B}{\text{diff}} = \frac{0.14956 - 0.50049}{0.75073} = \frac{-0.35093}{0.75073} \approx -0.46745$$
+    $$H = h \times 60^\circ = -28.05^\circ \implies H = 360^\circ - 28.05^\circ = \mathbf{331.95^\circ}$$
+  </div>
+  <div class="ans-box">
+    <div class="ans-box-title">Final Answer</div>
+    <b>Total Combinations:</b> $1,073,741,824$ unique colors<br/>
+    <b>HSV Representation:</b> $(331.95^\circ, 83.39\%, 90.03\%)$
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-title">Question 2 [CO1] &mdash; Lighting & Reflection Models</div>
+  
+  <div class="sub-q-title">(a) Sphere Illumination Phenomenon & Minimal Shininess <span class="badge">2 + 2 Marks</span></div>
+  <p><b>1. Explanation of Dark Opposite Side:</b> Under Phong's reflection model, direct illumination is calculated using $\max(\hat{L} \cdot \hat{N}, 0)$. For points on the opposite hemisphere, the light rays hit at an angle $\theta > 90^\circ$, causing $\hat{L} \cdot \hat{N} < 0$. Clamping sets diffuse and specular reflection to 0. With no ambient back-light, it appears completely dark.</p>
+  <p><b>2. Minimal Shininess Exponent:</b> A broad, well-distributed highlight corresponds to a <b>low shininess exponent</b>, typically $n \in [1, 5]$. Smaller exponents create a wide specular cosine lobe $\cos^n(\alpha)$, dispersing reflected light over a wide range of angles.</p>
+
+  <div class="sub-q-title">(b) Total Illumination on Sphere Surface P(10, 6, 5) <span class="badge">6 Marks</span></div>
+  <p><b>Given Data:</b> Sphere center $C(1, 2, 3)$, point $P(10, 6, 5)$. Reflected light goes directly into eyes $\implies (\hat{R} \cdot \hat{V}) = 1.0 \implies (\hat{R} \cdot \hat{V})^{10} = 1.0$. Ambient $I_a = 2$, $k_a = \langle 0.3, 0.2, 0.7 \rangle$, $k_d = \langle 0.4, 0.1, 0.3 \rangle$, $k_s = 0.5$, radius of influence $r = 30$.</p>
+  <div class="math-block">
+    $$\vec{N} = P - C = (10 - 1, 6 - 2, 5 - 3) = \langle 9, 4, 2 \rangle \implies \|\vec{N}\| = \sqrt{81 + 16 + 4} = \sqrt{101} \approx 10.0499$$
+    $$\text{Ambient Term: } I_{\text{ambient}} = \langle 2(0.3), 2(0.2), 2(0.7) \rangle = \langle 0.6, 0.4, 1.4 \rangle$$
+    $$\text{Light 1 at } (4, 5, 6), I_1 = 5: \quad \vec{L}_1 = \langle 4-10, 5-6, 6-5 \rangle = \langle -6, -1, 1 \rangle \implies d_1 = \sqrt{38} \approx 6.164$$
+    $$\vec{L}_1 \cdot \vec{N} = -6(9) + (-1)(4) + 1(2) = -56 < 0 \implies \max(\hat{L}_1 \cdot \hat{N}, 0) = 0 \implies I_{L1} = \mathbf{0} \text{ (Self-shadowed)}$$
+    $$\text{Light 2 at } (8, 10, 12), I_2 = 5: \quad \vec{L}_2 = \langle 8-10, 10-6, 12-5 \rangle = \langle -2, 4, 7 \rangle \implies d_2 = \sqrt{69} \approx 8.307$$
+    $$f_{\text{att}, 2} = 1 - \frac{d_2^2}{r^2} = 1 - \frac{69}{900} = 0.9233$$
+    $$\vec{L}_2 \cdot \vec{N} = -2(9) + 4(4) + 7(2) = 12 > 0 \implies \hat{L}_2 \cdot \hat{N} = \frac{12}{\sqrt{69}\sqrt{101}} = \frac{12}{83.48} \approx 0.14375$$
+    $$\begin{aligned}
+    I_r &= 0.6 + 0.9233(5)[0.4(0.14375) + 0.5(1.0)] = 0.6 + 4.6165(0.5575) = \mathbf{3.17} \\
+    I_g &= 0.4 + 0.9233(5)[0.1(0.14375) + 0.5(1.0)] = 0.4 + 4.6165(0.5144) = \mathbf{2.77} \\
+    I_b &= 1.4 + 0.9233(5)[0.3(0.14375) + 0.5(1.0)] = 1.4 + 4.6165(0.5431) = \mathbf{3.91}
+    \end{aligned}$$
+  </div>
+  <div class="ans-box">
+    <div class="ans-box-title">Final Answer</div>
+    <b>Total Reflected Illumination Vector:</b> $I = \langle 3.17, 2.77, 3.91 \rangle$
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-title">Question 3 [CO2] &mdash; Projection (Oblique Matrix & Perspective Point)</div>
+  
+  <div class="sub-q-title">(a) Oblique Projection Matrix on Y = -47 <span class="badge">5 Marks</span></div>
+  <p>From the given diagram, the projection plane is parallel to $ZX$ at $y = y_p = -47$. Distance $\Delta y = y - (-47) = y + 47$. Using $\lambda = \frac{1}{\tan\alpha}$:</p>
+  <div class="math-block">
+    $$x' = x + \lambda \sin\beta (y + 47) = x + (\lambda \sin\beta)y + 47\lambda \sin\beta$$
+    $$y' = -47$$
+    $$z' = z + \lambda \cos\beta (y + 47) = z + (\lambda \cos\beta)y + 47\lambda \cos\beta$$
+    $$M = \begin{bmatrix}
+    1 & \lambda \sin\beta & 0 & 47\lambda \sin\beta \\
+    0 & 0 & 0 & -47 \\
+    0 & \lambda \cos\beta & 1 & 47\lambda \cos\beta \\
+    0 & 0 & 0 & 1
+    \end{bmatrix}, \quad \text{where } \lambda = \frac{1}{\tan\alpha}$$
+  </div>
+
+  <div class="sub-q-title">(b) Perspective Projection using Lambda Parameter <span class="badge">1 + 4 Marks</span></div>
+  <div class="problem-stmt">
+    <b>Problem:</b> $\text{COP} = (33, 11, 23)$, target point $P(10, 55, 675)$, PP parallel to $XY$ placed $400$ units from COP along viewing direction ($z_p = 23 + 400 = 423$). Compute projected point $P'$.
+  </div>
+  <div class="method-tag">Parametric Ray (&lambda;) Method</div>
+  <div class="math-block">
+    $$\text{Ray: } \vec{P}(\lambda) = \text{COP} + \lambda(P - \text{COP}) = (33 - 23\lambda, 11 + 44\lambda, 23 + 652\lambda)$$
+    $$\text{At the plane } z(\lambda_p) = 423 \implies 23 + 652\lambda_p = 423 \implies 652\lambda_p = 400 \implies \lambda_p = \frac{400}{652} \approx \mathbf{0.61350}$$
+    $$x' = 33 - 23(0.61350) = 33 - 14.1105 = \mathbf{18.89}$$
+    $$y' = 11 + 44(0.61350) = 11 + 26.9940 = \mathbf{37.99}$$
+    $$z' = \mathbf{423}$$
+  </div>
+  <div class="ans-box">
+    <div class="ans-box-title">Final Answer</div>
+    <b>Projected Point Coordinates:</b> $P' = (18.89, 37.99, 423)$
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-title">Question 4 [CO3] &mdash; Lagrange Polynomials & Spline Continuity</div>
+  
+  <div class="sub-q-title">(a) Lagrange Polynomial Representation & Limitations <span class="badge">4 Marks</span></div>
+  <p><b>Representation:</b> Explicit Polynomial Interpolation ($y = f(x)$).</p>
+  <p><b>Reasons Avoided in Graphics:</b></p>
+  <ul>
+    <li><b>Runge's Phenomenon:</b> Severe polynomial oscillation near interval edges for higher-order curves.</li>
+    <li><b>Lack of Local Control:</b> Modifying a single point changes the entire shape of the curve globally.</li>
+    <li><b>Single-Valued Constraint:</b> Cannot model vertical tangents ($\frac{dy}{dx} = \infty$) or self-intersecting loops.</li>
+  </ul>
+
+  <div class="sub-q-title">(b) Parametric Spline Continuity Analysis <span class="badge">2 + 4 Marks</span></div>
+  <p>Given $C_1(q) = (q^2, 2q)$ for $0 \le q \le 1$, and $C_2(s) = (1 + 2s + ks^2, 2 + 2s + \frac{1}{2}ks^2)$ for $0 \le s \le 1$. Joint at $q=1, s=0$.</p>
+  <ul>
+    <li>$C_1(1) = (1, 2) = C_2(0) \implies C^0$ satisfied.</li>
+    <li>$C_1'(1) = (2, 2)$ and $C_2'(0) = (2, 2) \implies C^1/G^1$ satisfied for all $k$.</li>
+    <li>$C_1''(1) = (2, 0)$ and $C_2''(0) = (2k, k)$.</li>
+    <li><b>(i) $C^2$ Continuity:</b> Requires $(2k, k) = (2, 0) \implies 2k = 2 \implies k = 1$ and $k = 0$ (Contradiction). <b>No value of $k$ exists for $C^2$ continuity.</b></li>
+    <li><b>(ii) $G^2$ Continuity:</b> Requires $(2k, k) = c(2, 0) \implies k = 0$ and $2k = 2c \implies c = 0$ (not strictly positive). <b>No non-trivial $k$ exists for $G^2$ continuity.</b></li>
+    <li><b>Tangent vs Magnitude:</b> $G^2$ continuity can exist without $C^2$ because $C^2$ requires identical acceleration vectors (both direction and magnitude), while $G^2$ only requires matching geometric curvature centers and tangent directions regardless of parametric speed.</li>
+  </ul>
+  <div class="ans-box">
+    <div class="ans-box-title">Final Answer</div>
+    <b>Continuity:</b> $C^1$ and $G^1$ hold for all $k$. No value of $k$ yields $C^2$ or $G^2$ continuity.
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- PAPER 3: SUMMER 2025 SEMESTER FINAL (SET A) -->
+  <!-- ========================================================================= -->
+  <div class="paper-banner">PAPER 3: SUMMER 2025 SEMESTER FINAL (SET A)</div>
+
+  <!-- Q1 -->
+  <div class="q-title">Question 1 [CO1] &mdash; HSV Model & Gouraud Shading</div>
+  
+  <div class="sub-q-title">(a) Complementary Colors & Brightness in HSV <span class="badge">2 + 2 Marks</span></div>
+  <p>1. <b>Complementary Colors (180&deg; apart):</b> Defined diametrically opposite on the hue circle because complementary pairs additively mix to cancel chromaticity and form achromatic white/gray.</p>
+  <p>2. <b>Brightness (Value):</b> Scales the intensity of light without shifting hue angle ($H$) or purity ($S$). At $V=0$, all colors collapse to pure black.</p>
+
+  <div class="sub-q-title">(b) Color Interpolation on Line Segment AB <span class="badge">2 + 4 Marks</span></div>
+  <p>Point $P$ divides $AB$ in ratio $2:3 \implies t = \frac{2}{2+3} = 0.4$.</p>
+  <div class="math-block">
+    $$\text{Point A in CMY: } (0.04, 0.04, 0.14) \implies \text{RGB: } A = (1-0.04, 1-0.04, 1-0.14) = (0.96, 0.96, 0.86)$$
+    $$\text{Point B in RGB: } B = (0.60, 0.74, 0.87)$$
+    $$R_P = 0.6(0.96) + 0.4(0.60) = 0.576 + 0.240 = \mathbf{0.816}$$
+    $$G_P = 0.6(0.96) + 0.4(0.74) = 0.576 + 0.296 = \mathbf{0.872}$$
+    $$B_P = 0.6(0.86) + 0.4(0.87) = 0.516 + 0.348 = \mathbf{0.864}$$
+    $$c_{max} = 0.872 \text{ (Green)}, \quad c_{min} = 0.816 \text{ (Red)}, \quad \text{diff} = 0.056$$
+    $$\bullet V = c_{max} = \mathbf{0.872 \text{ (or } 87.2\%)}$$
+    $$\bullet S = \frac{\text{diff}}{c_{max}} = \frac{0.056}{0.872} \approx \mathbf{0.0642 \text{ (or } 6.42\%)}$$
+    $$\bullet h = 2 + \frac{B_P - R_P}{\text{diff}} = 2 + \frac{0.864 - 0.816}{0.056} = 2 + 0.8571 = 2.8571 \implies H = 2.8571 \times 60^\circ = \mathbf{171.43^\circ}$$
+  </div>
+  <div class="ans-box">
+    <div class="ans-box-title">Final Answer</div>
+    <b>Color of P in HSV:</b> $(171.43^\circ, 6.42\%, 87.2\%)$
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-title">Question 2 [CO2] &mdash; Specular Control & Blinn-Torrance Illumination</div>
+  
+  <div class="sub-q-title">(a) Reflection Coefficient vs Specular Exponent <span class="badge">1 + 3 Marks</span></div>
+  <p><b>Disagree:</b> The specular reflection coefficient $k_s$ dictates the <i>brightness/amplitude</i> of the highlight. The specular exponent $n$ controls the <i>tightness/focus</i> (sharpness). Increasing $k_s$ without increasing $n$ produces a very bright but broad and blurry highlight rather than a focused mirror reflection.</p>
+
+  <div class="sub-q-title">(b) Blinn-Torrance Lighting on YZ Plane Point P(0, 5, 4) <span class="badge">6 Marks</span></div>
+  <p>Surface point $P(0, 5, 4) \implies \hat{N} = \langle 1, 0, 0 \rangle$. Viewpoint $V(-2, 7, -1) \implies \vec{V} = \langle -2, 2, -5 \rangle, \|\vec{V}\| = \sqrt{33} \approx 5.7446$. Ambient $I_a = 5, k_a = \langle 0.3, 0.2, 0.7 \rangle$, $k_d = \langle 0.4, 0.1, 0.3 \rangle, k_s = 0.5, n = 64$.</p>
+  <div class="math-block">
+    $$\text{Ambient Term: } I_{\text{amb}} = \langle 5(0.3), 5(0.2), 5(0.7) \rangle = \langle 1.5, 1.0, 3.5 \rangle$$
+    $$\text{Light A at } (9, 3, -2), r_A = 6: \quad d_A = \sqrt{9^2 + (-2)^2 + (-6)^2} = \sqrt{121} = 11 > 6 \implies f_{\text{att}, A} = 0 \implies I_A = \mathbf{0}$$
+    $$\text{Light B at } (7, 4, 8), r_B = 12.5: \quad d_B = \sqrt{7^2 + (-1)^2 + 4^2} = \sqrt{66} \approx 8.124$$
+    $$f_{\text{att}, B} = 1 - \frac{66}{156.25} = 0.5776, \quad \hat{L}_B = \frac{\langle 7, -1, 4 \rangle}{\sqrt{66}} \implies \hat{L}_B \cdot \hat{N} = \frac{7}{\sqrt{66}} \approx 0.8616$$
+    $$\hat{H} \approx \langle 0.7592, 0.3329, -0.5590 \rangle \implies (\hat{N} \cdot \hat{H})^{64} = (0.7592)^{64} \approx 0$$
+    $$\begin{aligned}
+    I_r &= 1.5 + 0.5776[3(0.4)(0.8616)] = 1.5 + 0.597 = \mathbf{2.10} \\
+    I_g &= 1.0 + 0.5776[7(0.1)(0.8616)] = 1.0 + 0.348 = \mathbf{1.35} \\
+    I_b &= 3.5 + 0.5776[10(0.3)(0.8616)] = 3.5 + 1.493 = \mathbf{4.99}
+    \end{aligned}$$
+  </div>
+  <div class="ans-box">
+    <div class="ans-box-title">Final Answer</div>
+    <b>Total Reflected Light:</b> $I = \langle 2.10, 1.35, 4.99 \rangle$
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-title">Question 3 [CO3] &mdash; Oblique & Perspective Projections</div>
+  
+  <div class="sub-q-title">(a) Oblique Projection on y = -423 Plane <span class="badge">1 + 3 Marks</span></div>
+  <div class="math-block">
+    $$M = \begin{bmatrix}
+    1 & \lambda \sin\beta & 0 & 423\lambda \sin\beta \\
+    0 & 0 & 0 & -423 \\
+    0 & \lambda \cos\beta & 1 & 423\lambda \cos\beta \\
+    0 & 0 & 0 & 1
+    \end{bmatrix}, \quad \text{where } \lambda = \frac{1}{\tan\alpha}$$
+  </div>
+
+  <div class="sub-q-title">(b) Perspective Projection Point P' using Lambda Parameter <span class="badge">5 + 1 Marks</span></div>
+  <div class="problem-stmt">
+    <b>Problem:</b> Point $P(15, 25, 400)$ projected onto PP $250$ units from $\text{COP}(21, 10, 35)$ ($z_p = 35 + 250 = 285$). Find $P'$ and describe effect of increasing distance.
+  </div>
+  <div class="method-tag">Parametric Ray (&lambda;) Method</div>
+  <div class="math-block">
+    $$\vec{P}(\lambda) = \text{COP} + \lambda(P - \text{COP}) = (21 - 6\lambda, 10 + 15\lambda, 35 + 365\lambda)$$
+    $$\text{At plane } z(\lambda_p) = 285 \implies 35 + 365\lambda_p = 285 \implies 365\lambda_p = 250 \implies \lambda_p = \frac{250}{365} = \frac{50}{73} \approx \mathbf{0.68493}$$
+    $$x' = 21 - 6(0.68493) = \mathbf{16.89}$$
+    $$y' = 10 + 15(0.68493) = \mathbf{20.27}$$
+    $$z' = \mathbf{285}$$
+  </div>
+  <p><b>Effect of Moving PP Farther Away:</b> As PP distance increases, projection rays travel further outward before hitting the plane, <b>magnifying (enlarging)</b> the projected coordinates.</p>
+  <div class="ans-box">
+    <div class="ans-box-title">Final Answer</div>
+    <b>Projected Point:</b> $P' = (16.89, 20.27, 285)$
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-title">Question 4 [CO2] &mdash; Splines & Piecewise Continuity</div>
+  
+  <div class="sub-q-title">(a) Spline Tangents & Superiority of Cubic Splines <span class="badge">4 Marks</span></div>
+  <p>For quadratic $Q(t) = a_0 + a_1 t + a_2 t^2$, endpoint derivatives are $Q'(0) = a_1$ and $Q'(1) = a_1 + 2a_2$. Having only 3 coefficients, fixing both endpoint positions leaves only 1 degree of freedom, preventing independent tangent control. Cubic splines have 4 coefficients, enabling simultaneous and independent control of positions and tangent vectors at both endpoints.</p>
+
+  <div class="sub-q-title">(b) Piecewise Spline Continuity at t = 1.0 <span class="badge">4 + 2 Marks</span></div>
+  <p>Given $f_1(t) = (1.5t^2 - 0.5, 4t^{-3})$ for $t \le 1.0$, and $f_2(t) = (t^3, 1 + 3t^{-4})$ for $t > 1.0$:</p>
+  <div class="math-block">
+    $$f_1(1.0) = (1.0, 4.0) = f_2(1.0) \implies \mathbf{C^0 \text{ and } G^0 \text{ continuous}}$$
+    $$f_1'(1.0) = (3.0, -12.0) = f_2'(1.0) \implies \mathbf{C^1 \text{ and } G^1 \text{ continuous}}$$
+    $$f_1''(1.0) = (3.0, 48.0), \quad f_2''(1.0) = (6.0, 60.0) \implies \mathbf{\text{Not } C^2 \text{ or } G^2 \text{ (Vectors not parallel)}}$$
+  </div>
+  <div class="ans-box">
+    <div class="ans-box-title">Final Answer</div>
+    <b>Maximum Continuity:</b> $C(1)$ and $G(1)$
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- PAPER 4: TOPIC-WISE EXERCISE SHEET (SPRING 2025) -->
+  <!-- ========================================================================= -->
+  <div class="paper-banner">PAPER 4: TOPIC-WISE EXERCISE SHEET (SPRING 2025)</div>
+
+  <div class="q-title">Topic 1: Color Model & Shading Model</div>
+  <ol>
+    <li><b>Grayscale with Green = 0.74:</b> For achromatic color, $R = G = B \implies \mathbf{R = 0.74, B = 0.74}$.</li>
+    <li><b>Convert CMY (0.11, 0.33, 0.111) to RGB:</b> $R = 1 - 0.11 = \mathbf{0.89}, G = 1 - 0.33 = \mathbf{0.67}, B = 1 - 0.111 = \mathbf{0.889}$.</li>
+    <li><b>Convert RGB to HSV:</b>
+      <ul>
+        <li>(a) $(0.25, 0.3, 1.0) \implies \mathbf{H = 236^\circ, S = 75\%, V = 100\%}$</li>
+        <li>(b) $(0.01, 1.0, 0.09) \implies \mathbf{H = 124.85^\circ, S = 99\%, V = 100\%}$</li>
+        <li>(c) $(0.8, 0.8, 0.35) \implies \mathbf{H = 60^\circ, S = 56.25\%, V = 80\%}$</li>
+        <li>(d) $(0.0, 0.4, 0.4) \implies \mathbf{H = 180^\circ, S = 100\%, V = 40\%}$</li>
+        <li>(e) $(0.9, 0.3, 0.3) \implies \mathbf{H = 0^\circ, S = 66.67\%, V = 90\%}$</li>
+        <li>(f) $(1.0, 1.0, 0.5) \implies \mathbf{H = 60^\circ, S = 50\%, V = 100\%}$</li>
+        <li>(g) $(0.5, 0.5, 0.5) \implies \mathbf{H = \text{Undefined}, S = 0\%, V = 50\%}$</li>
+        <li>(h) $(1.0, 1.0, 1.0) \implies \mathbf{H = \text{Undefined}, S = 0\%, V = 100\%}$</li>
+        <li>(i) $(0.39, 0.398, 0.2) \implies \mathbf{H = 62.42^\circ, S = 49.75\%, V = 39.8\%}$</li>
+        <li>(j) 10-bit $(111, 825, 981) \implies \mathbf{H = 190.75^\circ, S = 88.69\%, V = 95.89\%}$</li>
+      </ul>
+    </li>
+    <li><b>Convert HSV to CMY:</b>
+      <ul>
+        <li>(a) $H = 236^\circ, S = 0.3, V = 60\% \implies \text{RGB } (0.42, 0.432, 0.60) \implies \mathbf{\text{CMY } (0.58, 0.568, 0.40)}$</li>
+        <li>(b) $H = 135^\circ, S = 0.9, V = 80\% \implies \text{RGB } (0.08, 0.80, 0.26) \implies \mathbf{\text{CMY } (0.92, 0.20, 0.74)}$</li>
+        <li>(c) $H = 336^\circ, S = 0.7, V = 40\% \implies \text{RGB } (0.40, 0.12, 0.232) \implies \mathbf{\text{CMY } (0.60, 0.88, 0.768)}$</li>
+      </ul>
+    </li>
+    <li><b>Bridge Midpoint CMY:</b> Point A HSV $(300^\circ, 0.7, 0.9) \implies$ RGB $(0.9, 0.27, 0.9)$. Point B RGB $(0.4, 0.8, 0.1)$. Midpoint RGB $= (0.65, 0.535, 0.50) \implies \mathbf{\text{CMY } (0.35, 0.465, 0.50)}$.</li>
+    <li><b>Scanline Shading at M(8,0) and N(12,0):</b> Color at $N(12, 0) = \frac{0.7 + 0.9}{2} = \mathbf{0.80}$. Along scanline from $B(0,0)$ with $0.5$ to $N(12,0)$ with $0.8$, at $M(8,0)$: $I_R(M) = 0.5 + (0.8 - 0.5)\frac{8}{12} = \mathbf{0.70}$.</li>
+  </ol>
+
+  <div class="q-title">Topic 2: Projection</div>
+  <ol>
+    <li><b>Parallel Matrix for x = -2026:</b> Using $\lambda = \frac{1}{\tan\alpha}$:
+      $$M = \begin{bmatrix}
+      0 & 0 & 0 & -2026 \\
+      \lambda \cos\beta & 1 & 0 & 2026\lambda \cos\beta \\
+      \lambda \sin\beta & 0 & 1 & 2026\lambda \sin\beta \\
+      0 & 0 & 0 & 1
+      \end{bmatrix}$$
+    </li>
+    <li><b>Orthographic of P(10, 20, -40):</b> (a) On XY: $\mathbf{(10, 20, 0)}$; (b) On $y=13$: $\mathbf{(10, 13, -40)}$.</li>
+    <li><b>Cavalier on XY ($\beta = 30^\circ, \lambda = 1$):</b> $P' = (10 - 40\cos 30^\circ, 20 - 40\sin 30^\circ, 0) = \mathbf{(-24.64, 0, 0)}$.</li>
+    <li><b>Cavalier on y = -111 ($\beta = 30^\circ, \lambda = 1$):</b> $\Delta y = 131 \implies P' = \mathbf{(75.5, -111, 73.45)}$.</li>
+    <li><b>Cabinet on x = 7 ($\beta = 30^\circ, \lambda = 0.5$):</b> $\Delta x = 3 \implies P' = \mathbf{(7, 21.30, -39.25)}$.</li>
+    <li><b>Perspective Projections using Lambda Ray Method:</b>
+      <ul>
+        <li><b>Q7:</b> $\text{COP}(0,0,0), P(50, 60, -300), z_p = -200 \implies \lambda = 2/3 \implies P' = \mathbf{(33.33, 40.00, -200)}$.</li>
+        <li><b>Q8:</b> $\text{COP}(0,0,200), P(30, 20, -100), z_p = 0 \implies \lambda = 2/3 \implies P' = \mathbf{(20.00, 13.33, 0)}$.</li>
+        <li><b>Q9:</b> $\text{COP}(0,200,0), P(30, -331, -100), y_p = 0 \implies \lambda = \frac{200}{531} \approx 0.37665 \implies P' = \mathbf{(11.30, 0, -37.66)}$.</li>
+        <li><b>Q10:</b> $\text{COP}(4,2,3), P(423, -423, 423), z_p = 400 \implies \lambda = \frac{397}{420} \implies P' = \mathbf{(400.05, -399.73, 400)}$, Distance $= \mathbf{397 \text{ units}}$.</li>
+        <li><b>Q11:</b> $\text{COP}(100,90,0), P(30,50,-250), z_p = -200 \implies \lambda = 0.8 \implies P' = \mathbf{(44.00, 58.00, -200)}$.</li>
+        <li><b>Q12:</b> $\text{COP}(0,90,30), P(-230,50,-250), x_p = -200 \implies \lambda = \frac{200}{230} \implies P' = \mathbf{(-200, 55.22, -213.91)}$.</li>
+      </ul>
+    </li>
+    <li><b>Q13: Matrix Analysis:</b>
+      $$\text{COP} = \mathbf{(10, -20, 70)}, \quad \text{Distance} = \mathbf{30 \text{ units}}, \quad P'(40, 30, 70) = \mathbf{(40, 30, 40)}$$
+    </li>
+  </ol>
+
+  <div class="q-title">Topic 3: Lighting Model</div>
+  <ol>
+    <li><b>Quad Center Diffuse:</b> Center $(0, 0, 5.5)$, $\hat{N} = \langle 0, -0.0499, 0.9988 \rangle$, Light $(50, 70, 100) \implies \hat{L} \cdot \hat{N} = 0.704 \implies I_d = \mathbf{0.535 \text{ units}}$.</li>
+    <li><b>Sphere Diffuse:</b> Center $C(10, -15, 6)$, Point $P(20, 10, 120)$, Light $(30, 10, 500) \implies I_d = \mathbf{0.394 \text{ units}}$.</li>
+    <li><b>Phong on y = 4 Plane:</b> Point $(3, 4, 4)$, Camera $(2, 1, 5)$, Light $(4, 2, 3), I = 15, r = 80 \implies I = \mathbf{3.48 \text{ units}}$.</li>
+    <li><b>Two Lights on YZ Plane Point (0, 3, 2):</b> Total Phong Intensity $I = \mathbf{8.65 \text{ units}}$.</li>
+    <li><b>Blinn-Torrance RGB Vectors on YZ Plane:</b> Total Intensity $I = \mathbf{\langle 2.10, 1.35, 4.99 \rangle}$.</li>
+  </ol>
+
+  <div class="q-title">Topic 4: Curves</div>
+  <ol>
+    <li><b>Continuity of Functions:</b>
+      <ul>
+        <li>(a) at $t = 2\pi$: $C^0/G^0$ continuous; <b>Not $C^1$ or $G^1$</b>.</li>
+        <li>(b) at $t = \pi/4$: <b>Discontinuous (Not $C^0$)</b>.</li>
+        <li>(c) at $t = 1$: $f_1'(1) = 1.5 f_2'(1) \implies \mathbf{G(1) \text{ continuous, Not } C(1)}$.</li>
+        <li>(d) at $t = 1$: $\mathbf{C(1), G(1), C(2), \text{ and } G(2) \text{ continuous}}$.</li>
+      </ul>
+    </li>
+    <li><b>Quadratic Lagrange Curve through (0,0), (1,2), (2,0):</b> $y = \mathbf{-2x^2 + 4x}$.</li>
+    <li><b>Cubic B&eacute;zier Basis Matrix:</b>
+      $$M_B = \begin{bmatrix}
+      -1 & 3 & -3 & 1 \\
+      3 & -6 & 3 & 0 \\
+      -3 & 3 & 0 & 0 \\
+      1 & 0 & 0 & 0
+      \end{bmatrix}$$
+    </li>
+    <li><b>Cubic B&eacute;zier Evaluation at t = 0.5:</b> $P_0(1,1), P_1(2,3), P_2(4,3), P_3(5,1) \implies Q(0.5) = \mathbf{(3.0, 2.5)}$.</li>
+    <li><b>3D Cubic B&eacute;zier at t = 0.5:</b> $P_0(0,0,0), P_1(3,6,0), P_2(6,6,6), P_3(9,0,6) \implies Q(0.5) = \mathbf{(4.5, 4.5, 3.0)}$.</li>
+    <li><b>Find 4th Control Point:</b> Given $P_0(2,1), P_1(3,4), P_2(5,6)$ and $Q(0.5)=(4,5) \implies P_3 = \mathbf{(6, 9)}$.</li>
+    <li><b>3-Curve Composite B&eacute;zier Join for C(1) Continuity:</b>
+      $$\mathbf{B_0 = (3, 0), \quad B_1 = (4, -2), \quad B_2 = (5, 2), \quad B_3 = (6, 0)}$$
+    </li>
+  </ol>
+
+</body>
+</html>
